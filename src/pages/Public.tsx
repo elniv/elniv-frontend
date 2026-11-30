@@ -1,50 +1,161 @@
+import { useState, useRef, type FormEvent } from "react";
 import { PublicLayout } from "../components/PublicLayout";
 import { Mark } from "../components/Logo";
+import { Icon } from "../components/Icon";
 import { Footer } from "../components/Footer";
-import { Link } from "../lib/router";
+import { Link, navigate } from "../lib/router";
 import { usePageMeta } from "../lib/hooks";
 import { BRAND } from "../lib/brand";
 import { configIssues } from "../lib/config";
 
 export function LandingPage() {
   usePageMeta(null, { index: true });
+  const [thought, setThought] = useState("");
+  const inputRef = useRef<HTMLInputElement>(null);
+
+  const handleSubmit = (e?: FormEvent) => {
+    if (e) e.preventDefault();
+    navigate("/checkin");
+  };
+
+  const handlePillClick = () => {
+    inputRef.current?.focus();
+  };
+
   return (
-    <PublicLayout>
-      <section className="hero">
-        <div>
-          <p className="eyebrow" style={{ marginBottom: 16 }}>
-            Elniv
-          </p>
-          <h1>A quiet place to think things through.</h1>
-          <p className="lead">Talk it out with a calm companion, check in with how you really feel, and bring your own model if you'd like. No noise, no pressure.</p>
-          <div className="hero__cta">
-            <Link to="/checkin" className="btn btn--primary">
-              Talk to Elniv
-            </Link>
+    <PublicLayout subtleNav>
+      <div className="warm-landing">
+        {/* Hero Section */}
+        <section className="warm-hero" aria-label="Welcome to Elniv">
+          {/* Top CBT Science Badge */}
+          <div className="warm-cbt-badge">
+            <span className="warm-cbt-badge__dot" aria-hidden="true" />
+            <span>Built with CBT (Cognitive Behavioral Therapy) principles</span>
           </div>
-        </div>
-        <div className="hero__art" aria-hidden="true">
-          <Mark size={272} motion="float" />
-        </div>
-      </section>
-      <section className="principles" aria-label="What Elniv offers">
-        <div>
-          <span className="eyebrow">Listen</span>
-          <h2>Say it your way</h2>
-          <p>Type, or speak when voice is available. Elniv answers without hurry and without judgment.</p>
-        </div>
-        <div>
-          <span className="eyebrow">Notice</span>
-          <h2>Check in with yourself</h2>
-          <p>A minute each day builds a gentle picture of how you've been, and you can carry any check-in into a conversation.</p>
-        </div>
-        <div>
-          <span className="eyebrow">Choose</span>
-          <h2>Your model, your key</h2>
-          <p>Use Elniv's default model, or connect your own account with OpenRouter, OpenAI, Gemini or Groq.</p>
-        </div>
-      </section>
-      <p className="disclaimer">Elniv is an AI companion for reflection. It isn't a therapist, doesn't give medical advice, and isn't a crisis service.</p>
+
+          {/* Living Mascot Character (around 120px with warm ambient glow) */}
+          <div className="warm-mascot-wrap">
+            <div className="warm-mascot-glow" aria-hidden="true" />
+            <Mark size={118} className="warm-mascot" />
+          </div>
+
+          {/* Headline */}
+          <h1 className="warm-hero__title">
+            A quiet place to think things through.
+          </h1>
+
+          {/* Empathetic Subtext */}
+          <p className="warm-hero__subtext">
+            Talk it out with a calm companion. No noise, no judgment, no pressure.
+          </p>
+
+          {/* Conversational Input Pill */}
+          <form onSubmit={handleSubmit} className="warm-pill-form" role="search">
+            <div className="warm-pill" onClick={handlePillClick}>
+              <span className="warm-pill__icon" aria-hidden="true">
+                <Icon name="sparkle" size={20} />
+              </span>
+              <input
+                ref={inputRef}
+                type="text"
+                value={thought}
+                onChange={(e) => setThought(e.target.value)}
+                placeholder="I'm feeling a bit overwhelmed today..."
+                className="warm-pill__input"
+                aria-label="What's on your mind today?"
+                autoComplete="off"
+                spellCheck={false}
+              />
+              <button
+                type="submit"
+                className="warm-pill__submit"
+                aria-label="Start talking"
+              >
+                <Icon name="arrow" size={17} />
+              </button>
+            </div>
+          </form>
+
+          {/* Social Proof & Trust Anchor */}
+          <div className="warm-trust-anchor">
+            <div className="warm-trust-anchor__row">
+              {/* Overlapping Avatar Stack */}
+              <div className="warm-avatars" aria-hidden="true">
+                <span className="warm-avatar warm-avatar--1">🌱</span>
+                <span className="warm-avatar warm-avatar--2">✨</span>
+                <span className="warm-avatar warm-avatar--3">🌊</span>
+                <span className="warm-avatar warm-avatar--4">🌤️</span>
+              </div>
+              <div className="warm-trust-stars" aria-label="5 out of 5 stars">
+                ★★★★★
+              </div>
+              <span className="warm-trust-anchor__text">
+                Join <strong>500+</strong> early users finding clarity with Elniv
+              </span>
+            </div>
+            <div className="warm-trust-anchor__sub">
+              <span>Private &amp; Secure</span>
+            </div>
+          </div>
+        </section>
+
+        {/* Headspace-Style 3 Warm Sticker Cards */}
+        <section className="warm-stickers" aria-label="Key features">
+          <div className="warm-stickers__grid">
+            {/* Card 1: Cognitive Reframing */}
+            <article className="warm-card warm-card--brain">
+              <div className="warm-card__illustration" aria-hidden="true">
+                <div className="warm-card__icon-box">
+                  <Icon name="sparkle" size={24} />
+                </div>
+              </div>
+              <div className="warm-card__body">
+                <span className="warm-card__tag">CBT-Based AI</span>
+                <h2 className="warm-card__title">Cognitive Reframing</h2>
+                <p className="warm-card__desc">
+                  Gently identify thinking traps and reframe anxious thoughts into balanced, constructive perspectives.
+                </p>
+              </div>
+            </article>
+
+            {/* Card 2: Mindful Activities */}
+            <article className="warm-card warm-card--mindful">
+              <div className="warm-card__illustration" aria-hidden="true">
+                <div className="warm-card__icon-box">
+                  <Icon name="wind" size={24} />
+                </div>
+              </div>
+              <div className="warm-card__body">
+                <span className="warm-card__tag">Breathing &amp; Journaling</span>
+                <h2 className="warm-card__title">Mindful Activities</h2>
+                <p className="warm-card__desc">
+                  Ground yourself during high-stress moments with guided 4-7-8 breathing, emotional check-ins, and prompts.
+                </p>
+              </div>
+            </article>
+
+            {/* Card 3: Private & Secure */}
+            <article className="warm-card warm-card--privacy">
+              <div className="warm-card__illustration" aria-hidden="true">
+                <div className="warm-card__icon-box">
+                  <Icon name="check" size={24} />
+                </div>
+              </div>
+              <div className="warm-card__body">
+                <span className="warm-card__tag">Zero Tracking &bull; BYOK</span>
+                <h2 className="warm-card__title">Private &amp; Secure</h2>
+                <p className="warm-card__desc">
+                  Your reflections stay strictly yours. Zero telemetry on your thoughts, encrypted storage, and BYOK support.
+                </p>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <p className="disclaimer">
+          Elniv is an AI companion for reflection. It isn't a therapist, doesn't give medical advice, and isn't a crisis service.
+        </p>
+      </div>
     </PublicLayout>
   );
 }

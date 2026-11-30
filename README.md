@@ -6,6 +6,7 @@ Contact: yoitselniv@gmail.com
 
 ## What's in the app
 
+
 - Sign up, sign in, password reset, email-confirmation links, account settings (name, password)
 - First-run onboarding
 - Chat with conversation history (rename, delete, delete all), Markdown replies, retry on failed sends, read-aloud

@@ -4,7 +4,15 @@ import { Footer } from "./Footer";
 import { Link } from "../lib/router";
 import { useSession } from "../lib/hooks";
 
-export function PublicLayout({ children, showFooter = true }: { children: ReactNode; showFooter?: boolean }) {
+export function PublicLayout({
+  children,
+  showFooter = true,
+  subtleNav = false,
+}: {
+  children: ReactNode;
+  showFooter?: boolean;
+  subtleNav?: boolean;
+}) {
   const signedIn = useSession() !== null;
   return (
     <div className="public">
@@ -14,21 +22,40 @@ export function PublicLayout({ children, showFooter = true }: { children: ReactN
       <header className="public__bar">
         <Brand />
         <nav aria-label="Primary">
-          <Link to="/about" className="btn btn--ghost btn--sm">
-            About
-          </Link>
-          {signedIn ? (
-            <Link to="/chat" className="btn btn--primary btn--sm">
-              Open Elniv
-            </Link>
+          {subtleNav ? (
+            <>
+              <Link to="/about" className="public__subtle-link">
+                About
+              </Link>
+              {signedIn ? (
+                <Link to="/chat" className="public__subtle-link">
+                  Open Elniv
+                </Link>
+              ) : (
+                <Link to="/login" className="public__subtle-link">
+                  Sign in
+                </Link>
+              )}
+            </>
           ) : (
             <>
-              <Link to="/login" className="btn btn--ghost btn--sm">
-                Sign in
+              <Link to="/about" className="btn btn--ghost btn--sm">
+                About
               </Link>
-              <Link to="/signup" className="btn btn--primary btn--sm">
-                Get started
-              </Link>
+              {signedIn ? (
+                <Link to="/chat" className="btn btn--primary btn--sm">
+                  Open Elniv
+                </Link>
+              ) : (
+                <>
+                  <Link to="/login" className="btn btn--ghost btn--sm">
+                    Sign in
+                  </Link>
+                  <Link to="/signup" className="btn btn--primary btn--sm">
+                    Get started
+                  </Link>
+                </>
+              )}
             </>
           )}
         </nav>
