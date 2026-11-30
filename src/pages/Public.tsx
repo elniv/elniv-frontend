@@ -25,76 +25,135 @@ export function LandingPage() {
   return (
     <PublicLayout subtleNav>
       <div className="warm-landing">
-        {/* Hero Section */}
+        {/* Split Hero Section */}
         <section className="warm-hero" aria-label="Welcome to Elniv">
-          {/* Top CBT Science Badge */}
-          <div className="warm-cbt-badge">
-            <span className="warm-cbt-badge__dot" aria-hidden="true" />
-            <span>Built with CBT (Cognitive Behavioral Therapy) principles</span>
+          {/* Left Column: Value Prop, Input Pill & Social Proof */}
+          <div className="warm-hero__content">
+            {/* Top CBT Science Badge */}
+            <div className="warm-cbt-badge">
+              <span className="warm-cbt-badge__dot" aria-hidden="true" />
+              <span>Built with CBT (Cognitive Behavioral Therapy) principles</span>
+            </div>
+
+            {/* Headline */}
+            <h1 className="warm-hero__title">
+              A quiet place to think things through.
+            </h1>
+
+            {/* Empathetic Subtext */}
+            <p className="warm-hero__subtext">
+              Talk it out with a calm companion. No noise, no judgment, no pressure.
+            </p>
+
+            {/* Conversational Input Pill */}
+            <form onSubmit={handleSubmit} className="warm-pill-form" role="search">
+              <div className="warm-pill" onClick={handlePillClick}>
+                <span className="warm-pill__icon" aria-hidden="true">
+                  <Icon name="sparkle" size={20} />
+                </span>
+                <input
+                  ref={inputRef}
+                  type="text"
+                  value={thought}
+                  onChange={(e) => setThought(e.target.value)}
+                  placeholder="I'm feeling a bit overwhelmed today..."
+                  className="warm-pill__input"
+                  aria-label="What's on your mind today?"
+                  autoComplete="off"
+                  spellCheck={false}
+                />
+                <button
+                  type="submit"
+                  className="warm-pill__submit"
+                  aria-label="Start talking"
+                >
+                  <Icon name="arrow" size={17} />
+                </button>
+              </div>
+            </form>
+
+            {/* Social Proof & Trust Anchor */}
+            <div className="warm-trust-anchor">
+              <div className="warm-trust-anchor__row">
+                {/* Overlapping Avatar Stack */}
+                <div className="warm-avatars" aria-hidden="true">
+                  <span className="warm-avatar warm-avatar--1">🌱</span>
+                  <span className="warm-avatar warm-avatar--2">✨</span>
+                  <span className="warm-avatar warm-avatar--3">🌊</span>
+                  <span className="warm-avatar warm-avatar--4">🌤️</span>
+                </div>
+                <div className="warm-trust-stars" aria-label="5 out of 5 stars">
+                  ★★★★★
+                </div>
+                <span className="warm-trust-anchor__text">
+                  Join <strong>500+</strong> early users finding clarity with Elniv
+                </span>
+              </div>
+              <div className="warm-trust-anchor__sub">
+                <span>Private &amp; Secure</span>
+              </div>
+            </div>
           </div>
 
-          {/* Living Mascot Character (around 120px with warm ambient glow) */}
-          <div className="warm-mascot-wrap">
-            <div className="warm-mascot-glow" aria-hidden="true" />
-            <Mark size={118} className="warm-mascot" />
-          </div>
+          {/* Right Column: Floating Glassmorphism Chat Window Mockup */}
+          <div className="warm-hero__visual" aria-hidden="true">
+            <div className="warm-mockup-wrap">
+              <div className="warm-mockup-glow" />
+              <div className="warm-chat-mockup" role="region" aria-label="Simulated conversation preview">
+                {/* App Window Chrome Header */}
+                <div className="mockup-header">
+                  <div className="mockup-header__controls">
+                    <span className="mockup-dot mockup-dot--close" />
+                    <span className="mockup-dot mockup-dot--minimize" />
+                    <span className="mockup-dot mockup-dot--maximize" />
+                  </div>
+                  <div className="mockup-header__identity">
+                    <span className="mockup-header__status-dot" />
+                    <span className="mockup-header__title">Elniv</span>
+                    <span className="mockup-header__badge">CBT Session</span>
+                  </div>
+                  <div className="mockup-header__actions">
+                    <Icon name="sparkle" size={15} />
+                  </div>
+                </div>
 
-          {/* Headline */}
-          <h1 className="warm-hero__title">
-            A quiet place to think things through.
-          </h1>
+                {/* Simulated Conversation Body */}
+                <div className="mockup-body">
+                  {/* User Message */}
+                  <div className="mockup-msg mockup-msg--user">
+                    <div className="mockup-bubble mockup-bubble--user">
+                      I have a huge presentation tomorrow and I'm panicking.
+                    </div>
+                    <span className="mockup-time">Just now</span>
+                  </div>
 
-          {/* Empathetic Subtext */}
-          <p className="warm-hero__subtext">
-            Talk it out with a calm companion. No noise, no judgment, no pressure.
-          </p>
+                  {/* Elniv Assistant Message with Mascot Avatar */}
+                  <div className="mockup-msg mockup-msg--bot">
+                    <div className="mockup-avatar">
+                      <Mark size={28} />
+                    </div>
+                    <div className="mockup-bot-content">
+                      <div className="mockup-bot-meta">
+                        <span className="mockup-bot-name">Elniv</span>
+                        <span className="mockup-bot-tag">Cognitive Reframing</span>
+                      </div>
+                      <div className="mockup-bubble mockup-bubble--bot">
+                        That sounds really heavy. It seems your mind is jumping to the worst-case scenario. What is the actual evidence you have that you will fail?
+                      </div>
+                    </div>
+                  </div>
+                </div>
 
-          {/* Conversational Input Pill */}
-          <form onSubmit={handleSubmit} className="warm-pill-form" role="search">
-            <div className="warm-pill" onClick={handlePillClick}>
-              <span className="warm-pill__icon" aria-hidden="true">
-                <Icon name="sparkle" size={20} />
-              </span>
-              <input
-                ref={inputRef}
-                type="text"
-                value={thought}
-                onChange={(e) => setThought(e.target.value)}
-                placeholder="I'm feeling a bit overwhelmed today..."
-                className="warm-pill__input"
-                aria-label="What's on your mind today?"
-                autoComplete="off"
-                spellCheck={false}
-              />
-              <button
-                type="submit"
-                className="warm-pill__submit"
-                aria-label="Start talking"
-              >
-                <Icon name="arrow" size={17} />
-              </button>
-            </div>
-          </form>
-
-          {/* Social Proof & Trust Anchor */}
-          <div className="warm-trust-anchor">
-            <div className="warm-trust-anchor__row">
-              {/* Overlapping Avatar Stack */}
-              <div className="warm-avatars" aria-hidden="true">
-                <span className="warm-avatar warm-avatar--1">🌱</span>
-                <span className="warm-avatar warm-avatar--2">✨</span>
-                <span className="warm-avatar warm-avatar--3">🌊</span>
-                <span className="warm-avatar warm-avatar--4">🌤️</span>
+                {/* Simulated Input Bar (Purely Visual) */}
+                <div className="mockup-footer">
+                  <div className="mockup-input-bar">
+                    <span className="mockup-input-bar__placeholder">Type your thought gently...</span>
+                    <div className="mockup-input-bar__btn">
+                      <Icon name="arrow" size={14} />
+                    </div>
+                  </div>
+                </div>
               </div>
-              <div className="warm-trust-stars" aria-label="5 out of 5 stars">
-                ★★★★★
-              </div>
-              <span className="warm-trust-anchor__text">
-                Join <strong>500+</strong> early users finding clarity with Elniv
-              </span>
-            </div>
-            <div className="warm-trust-anchor__sub">
-              <span>Private &amp; Secure</span>
             </div>
           </div>
         </section>
