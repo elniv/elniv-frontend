@@ -116,9 +116,6 @@ export function App() {
   if (pathname === "/home") {
     return <Redirect to={signedIn ? "/chat" : "/"} />;
   }
-  if (pathname === "/" && signedIn) {
-    return <Redirect to="/chat" />;
-  }
   if (pathname === "/") return <LandingPage />;
   if (pathname === "/about") return <AboutPage />;
   if (pathname === "/login") return guestOnly(<LoginPage />);

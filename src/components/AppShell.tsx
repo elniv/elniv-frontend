@@ -146,7 +146,7 @@ export function AppShell({ children }: { children: ReactNode }) {
       </a>
       <aside ref={rail} className={`rail ${open ? "is-open" : ""}`} aria-label="Elniv navigation">
         <div className="rail__top">
-          <Brand to="/chat" />
+          <Brand to="/" />
           <button type="button" className="icon-btn" onClick={() => setOpen(false)} aria-label="Close menu" style={{ display: open ? "grid" : "none" }}>
             <Icon name="x" />
           </button>
@@ -227,7 +227,7 @@ export function AppShell({ children }: { children: ReactNode }) {
           <button ref={menuButton} type="button" className="icon-btn" aria-label="Open menu" aria-expanded={open} onClick={() => setOpen(true)}>
             <Icon name="menu" />
           </button>
-          <Brand to="/chat" />
+          <Brand to="/" />
           <Link to="/chat" className="icon-btn" aria-label="New conversation">
             <Icon name="plus" />
           </Link>
